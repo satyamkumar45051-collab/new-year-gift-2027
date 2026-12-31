@@ -1,1 +1,534 @@
 
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100824">
+<meta name="description" content="A magical New Year 2027 surprise gift for you!">
+<title>Magic Gift | Happy New Year 2027</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: Arial, sans-serif;
+  color: white;
+  background:
+    radial-gradient(circle at 50% 40%, #38205f, transparent 45%),
+    linear-gradient(145deg, #090516, #180b30, #080416);
+  text-align: center;
+}
+
+.container {
+  width: 100%;
+  max-width: 600px;
+  min-height: 100vh;
+  margin: auto;
+  padding: 35px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+.tag {
+  color: #ffd978;
+  letter-spacing: 4px;
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: clamp(28px, 8vw, 48px);
+  color: #ffe7a3;
+  text-shadow: 0 0 20px #ffb52e;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  color: #ddd1f4;
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+/* Gift box */
+
+.gift-area {
+  perspective: 900px;
+  width: 210px;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 15px auto 30px;
+}
+
+.gift {
+  position: relative;
+  width: 150px;
+  height: 125px;
+  cursor: pointer;
+  animation: float 2s ease-in-out infinite;
+}
+
+.box {
+  position: absolute;
+  width: 150px;
+  height: 105px;
+  bottom: 0;
+  background: linear-gradient(135deg, #ff334f, #a90035);
+  border: 2px solid #ffcb61;
+  border-radius: 5px 5px 12px 12px;
+  box-shadow: 0 15px 30px #0008;
+}
+
+.ribbon {
+  position: absolute;
+  left: 63px;
+  top: 0;
+  width: 25px;
+  height: 125px;
+  background: linear-gradient(90deg, #ffdc83, #fff1bd, #c88a24);
+  z-index: 2;
+}
+
+.lid {
+  position: absolute;
+  left: -10px;
+  top: 0;
+  width: 170px;
+  height: 32px;
+  border: 2px solid #ffdc83;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #ff5667, #b80037);
+  z-index: 3;
+  transition: transform 1s ease;
+}
+
+.bow {
+  position: absolute;
+  left: 57px;
+  top: -30px;
+  width: 38px;
+  height: 30px;
+  border: 8px solid #ffdf91;
+  border-radius: 50%;
+  z-index: 4;
+}
+
+.gift.open .lid {
+  transform: translateY(-90px) rotate(-20deg);
+}
+
+.gift.open {
+  animation: none;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0) rotateY(-8deg); }
+  50% { transform: translateY(-12px) rotateY(8deg); }
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  border-radius: 50px;
+  padding: 14px 26px;
+  font-size: 15px;
+  font-weight: bold;
+  transition: .3s;
+}
+
+.open-btn {
+  color: #35162a;
+  background: linear-gradient(135deg, #ffe7a3, #ffb52e);
+  box-shadow: 0 5px 25px #ffbd4566;
+}
+
+button:active {
+  transform: scale(.94);
+}
+
+.share-btn {
+  color: white;
+  background: #128c50;
+  margin: 10px;
+}
+
+.card {
+  display: none;
+  width: 100%;
+  padding: 28px 20px;
+  margin-top: 20px;
+  border: 1px solid #e9c16d88;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #ffffff18, #ffffff08);
+  backdrop-filter: blur(12px);
+  animation: appear 1s ease forwards;
+}
+
+.card.show {
+  display: block;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(30px) scale(.9); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.card h2 {
+  color: #ffe29a;
+  font-size: 30px;
+  margin: 15px 0;
+}
+
+.year {
+  font-size: clamp(45px, 13vw, 75px);
+  font-weight: 900;
+  color: #ffdc85;
+  text-shadow: 0 0 25px #ffb52e;
+  margin: 15px 0;
+}
+
+.message {
+  line-height: 1.9;
+  color: #f3eafa;
+  font-size: 16px;
+}
+
+.sender {
+  color: #ffd978;
+  margin-top: 22px;
+  font-size: 14px;
+}
+
+.share-area {
+  margin-top: 20px;
+}
+
+input, textarea {
+  width: 100%;
+  margin: 8px 0;
+  padding: 13px;
+  border: 1px solid #bda1d8;
+  border-radius: 10px;
+  background: #ffffff12;
+  color: white;
+  outline: none;
+  font-size: 15px;
+}
+
+input::placeholder, textarea::placeholder {
+  color: #c9b9d9;
+}
+
+canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.editor {
+  width: 100%;
+  margin-top: 25px;
+  padding: 18px;
+  background: #ffffff0c;
+  border: 1px solid #ffffff20;
+  border-radius: 16px;
+}
+
+.editor h3 {
+  color: #ffdb94;
+  margin-bottom: 10px;
+}
+
+.small {
+  font-size: 12px;
+  color: #bbaed0;
+  margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<main class="container">
+
+  <div class="tag">✨ A SPECIAL SURPRISE FOR YOU ✨</div>
+
+  <h1>Something Magical!</h1>
+
+  <p class="subtitle" id="intro">
+    आपके लिए एक छोटा सा सरप्राइज तैयार है।
+    क्या आप इसे खोलना चाहेंगे?
+  </p>
+
+  <div class="gift-area">
+    <div class="gift" id="gift">
+      <div class="bow"></div>
+      <div class="lid"></div>
+      <div class="box"></div>
+      <div class="ribbon"></div>
+    </div>
+  </div>
+
+  <button class="open-btn" id="openBtn">
+    🎁 OPEN YOUR GIFT
+  </button>
+
+  <section class="card" id="card">
+    <div style="font-size:35px">🎉 ✨ 🎊</div>
+
+    <h2 id="recipient">Dear Friend!</h2>
+
+    <div class="year">2027</div>
+
+    <h2>Happy New Year!</h2>
+
+    <p class="message" id="finalMessage">
+      नया साल आपके जीवन में नई खुशियां,
+      नए सपने और नई सफलताएं लेकर आए।
+
+      आपका हर दिन खूबसूरत हो और
+      हर सपना पूरा हो।
+
+      आपको और आपके परिवार को
+      नववर्ष 2027 की हार्दिक शुभकामनाएं! ❤️
+    </p>
+
+    <div class="sender" id="senderDisplay">
+      With Best Wishes ❤️
+    </div>
+
+    <div class="share-area">
+      <button class="share-btn" id="shareBtn">
+        📲 Share This Surprise
+      </button>
+    </div>
+  </section>
+
+  <section class="editor">
+    <h3>🎨 अपना Greeting तैयार करें</h3>
+
+    <input id="nameInput"
+      type="text"
+      maxlength="40"
+      placeholder="जिसे भेजना है उसका नाम">
+
+    <textarea id="messageInput"
+      rows="3"
+      maxlength="300"
+      placeholder="अपना विशेष शुभकामना संदेश लिखें"></textarea>
+
+    <input id="senderInput"
+      type="text"
+      maxlength="40"
+      placeholder="आपका नाम (Sender)">
+
+    <button class="open-btn" id="updateBtn">
+      ✨ Create My Greeting
+    </button>
+  </section>
+
+  <p class="small">
+    Made with ❤️ | Magic New Year 2027
+  </p>
+
+</main>
+
+<script>
+const gift = document.getElementById("gift");
+const card = document.getElementById("card");
+const openBtn = document.getElementById("openBtn");
+
+const params = new URLSearchParams(location.search);
+
+const nameInput = document.getElementById("nameInput");
+const messageInput = document.getElementById("messageInput");
+const senderInput = document.getElementById("senderInput");
+
+const defaultMessage =
+"नया साल आपके जीवन में नई खुशियां, नए सपने और नई सफलताएं लेकर आए। आपका हर दिन खूबसूरत हो और हर सपना पूरा हो। आपको और आपके परिवार को नववर्ष 2027 की हार्दिक शुभकामनाएं! ❤️";
+
+let personName = params.get("to") || "Dear Friend";
+let customMessage = params.get("msg") || defaultMessage;
+let senderName = params.get("from") || "With Best Wishes ❤️";
+
+function safeText(value, fallback) {
+  return value && value.trim() ? value.trim() : fallback;
+}
+
+function updateGreeting() {
+  personName = safeText(nameInput.value, "Dear Friend");
+  customMessage = safeText(messageInput.value, defaultMessage);
+  senderName = safeText(senderInput.value, "With Best Wishes ❤️");
+
+  document.getElementById("recipient").textContent =
+    "Dear " + personName + "!";
+
+  document.getElementById("finalMessage").textContent =
+    customMessage;
+
+  document.getElementById("senderDisplay").textContent =
+    "With Best Wishes, " + senderName;
+}
+
+nameInput.value = personName === "Dear Friend" ? "" : personName;
+messageInput.value = params.get("msg") || "";
+senderInput.value = params.get("from") || "";
+
+function openGift() {
+  if (card.classList.contains("show")) return;
+
+  updateGreeting();
+  gift.classList.add("open");
+  openBtn.style.display = "none";
+
+  setTimeout(() => {
+    card.classList.add("show");
+    startFireworks();
+  }, 700);
+}
+
+gift.addEventListener("click", openGift);
+openBtn.addEventListener("click", openGift);
+
+document.getElementById("updateBtn")
+  .addEventListener("click", () => {
+    updateGreeting();
+    alert("आपका Greeting तैयार है! अब Share बटन दबाएं।");
+  });
+
+function createShareLink() {
+  updateGreeting();
+
+  const url = new URL(location.href);
+  url.search = "";
+  url.searchParams.set("to", personName);
+  url.searchParams.set("msg", customMessage);
+  url.searchParams.set("from", senderName);
+
+  return url.toString();
+}
+
+document.getElementById("shareBtn")
+  .addEventListener("click", async () => {
+
+    const link = createShareLink();
+
+    const shareData = {
+      title: "Happy New Year 2027 🎁",
+      text: "आपके लिए एक खास सरप्राइज है! इसे खोलकर देखिए ❤️",
+      url: link
+    };
+
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData);
+      } else {
+        await navigator.clipboard.writeText(link);
+        alert("लिंक कॉपी हो गया! अब WhatsApp पर भेजें।");
+      }
+    } catch (error) {
+      if (error.name !== "AbortError") {
+        prompt("इस लिंक को कॉपी करके भेजें:", link);
+      }
+    }
+  });
+
+/* Fireworks animation */
+
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+let animationRunning = false;
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+function burst(x, y) {
+  for (let i = 0; i < 65; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = Math.random() * 5 + 1;
+
+    particles.push({
+      x, y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      life: 70 + Math.random() * 30,
+      color: `hsl(${Math.random()*360},100%,65%)`
+    });
+  }
+}
+
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  particles.forEach((p, index) => {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.035;
+    p.life--;
+
+    ctx.globalAlpha = Math.max(0, p.life / 100);
+    ctx.fillStyle = p.color;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (p.life <= 0) particles.splice(index, 1);
+  });
+
+  ctx.globalAlpha = 1;
+
+  if (animationRunning) {
+    requestAnimationFrame(animate);
+  }
+}
+
+function startFireworks() {
+  if (animationRunning) return;
+  animationRunning = true;
+  animate();
+
+  let count = 0;
+
+  const timer = setInterval(() => {
+    burst(
+      Math.random() * canvas.width,
+      Math.random() * canvas.height * 0.65
+    );
+
+    count++;
+
+    if (count >= 12) {
+      clearInterval(timer);
+      setTimeout(() => {
+        animationRunning = false;
+      }, 2500);
+    }
+  }, 450);
+}
+</script>
+
+</body>
+</html>
